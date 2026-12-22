@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodAI Agency — Desenvolvimento Web</title>
+  <meta
+    name="description"
+    content="Agência de desenvolvimento web. Sites rápidos, claros e pensados para converter visitantes em clientes."
+  />
+  <style>
+    /* =========================================
+       CODAI AGENCY - BRAND COLOR PALETTE
+       ========================================= */
+    :root {
+      /* --- Brand Core --- */
+      --color-primary: #0F172A;          /* Deep Obsidian Navy (Logótipo) */
+      --color-accent: #3B82F6;           /* Electric Indigo (Botões / CTA) */
+      --color-accent-hover: #2563EB;     /* Royal Cobalt (Hover) */
+      --color-accent-secondary: #06B6D4; /* Cyber Cyan (Detalhes / Badges) */
+
+      /* --- Light Mode --- */
+      --bg-light-primary: #FFFFFF;       /* Fundo Principal */
+      --bg-light-secondary: #F8FAFC;     /* Fundo Cards / Secções */
+      --border-light: #E2E8F0;           /* Bordas e Divisórias */
+      --text-light-primary: #0F172A;     /* Títulos */
+      --text-light-secondary: #475569;   /* Parágrafos */
+
+      /* --- Dark Mode --- */
+      --bg-dark-primary: #090D16;        /* Fundo Principal Escuro */
+      --bg-dark-secondary: #1E293B;      /* Fundo Cards Escuros */
+      --border-dark: #334155;            /* Bordas Escuras */
+      --text-dark-primary: #F8FAFC;      /* Títulos e Logótipo Invertido */
+      --text-dark-secondary: #94A3B8;    /* Parágrafos Escuros */
+
+      /* Tokens ativos (Light por defeito) */
+      --bg-primary: var(--bg-light-primary);
+      --bg-secondary: var(--bg-light-secondary);
+      --border: var(--border-light);
+      --text-primary: var(--text-light-primary);
+      --text-secondary: var(--text-light-secondary);
+      --brand-ink: var(--color-primary);
+      --radius: 14px;
+      --max-width: 1120px;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: var(--bg-dark-primary);
+      --bg-secondary: var(--bg-dark-secondary);
+      --border: var(--border-dark);
+      --text-primary: var(--text-dark-primary);
+      --text-secondary: var(--text-dark-secondary);
+      --brand-ink: var(--text-dark-primary);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Cabeçalho */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: var(--bg-primary);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--brand-ink);
+    }
+
+    .brand svg {
+      width: 40px;
+      height: 28px;
+      display: block;
+    }
+
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-sub {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.36em;
+      margin-top: 3px;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-accent);
+    }
+
+    .theme-btn {
+      padding: 9px 12px;
+      font-size: 0.85rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 72px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-accent-secondary);
+      border: 1px solid var(--color-accent-secondary);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Secções */
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 40px;
+      max-width: 640px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    /* Destaque Portefólio */
+    .showcase {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .showcase h3 {
+      font-size: 1.5rem;
+      margin: 12px 0;
+    }
+
+    .showcase p {
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .feature-list li::before {
+      content: "• ";
+      color: var(--color-accent-secondary);
+      font-weight: 700;
+    }
+
+    .showcase-meta {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .meta-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .meta-label {
+      color: var(--text-secondary);
+    }
+
+    /* Formulário WhatsApp */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    form {
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font: inherit;
+      font-weight: 400;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--color-accent);
+      outline-offset: 1px;
+    }
+
+    footer {
+      padding: 36px 0;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+
+      .grid-3,
+      .showcase,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#topo" class="brand" aria-label="CodAI Agency">
+        <svg viewBox="0 0 88 56" fill="none" xmlns="http://w3.org" aria-hidden="true">
+          <path d="M35 8L7 25L25 35" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M23 50L57 12L78 46L61 36" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="brand-wordmark">
+          <span class="brand-title">CodAI</span>
+          <span class="brand-sub">Agency</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#demonstracao">Demonstração</a>
+        <a href="#processo">Processo</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" type="button" class="btn btn-secondary theme-btn">
+          Modo escuro
+        </button>
+        <a href="#contacto" class="btn btn-primary">Pedir proposta</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Desenvolvimento Web em Portugal</span>
+        <h1>Websites rápidos e claros que transformam visitas em pedidos reais.</h1>
+        <p>
+          Na CodAI Agency criamos páginas profissionais para negócios locais e empresas de serviços,
+          publicadas na rede global da Cloudflare e preparadas para contacto direto no telemóvel.
+        </p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn btn-primary">Falar sobre o meu site</a>
+          <a
+            href="https://workers.dev"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-secondary"
+          >
+            Ver demonstração ao vivo
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <h2>O que construímos</h2>
+          <p>Soluções diretas ao essencial, sem plataformas pesadas nem custos escondidos.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Sites institucionais e landing pages</h3>
+            <p>
+              Estrutura pensada para telemóvel e computador, com leitura simples, horário, morada e
+              chamadas para ação visíveis.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Pedidos e reservas por WhatsApp</h3>
+            <p>
+              Formulários que geram a mensagem pronta no WhatsApp do negócio, sem guardar dados
+              pessoais em servidores próprios.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Alojamento rápido na Cloudflare</h3>
+            <p>
+              Carregamento imediato, certificado HTTPS incluído e base leve pronta para crescer com o
+              seu domínio próprio.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="demonstracao">
+      <div class="container">
+        <div class="section-head">
+          <h2>Projeto de demonstração</h2>
+          <p>
+            Um exemplo real do padrão de clareza, estrutura e velocidade entregue pela CodAI Agency.
+          </p>
+        </div>
+
+        <div class="showcase">
+          <div>
+            <span class="badge">Restauração</span>
+            <h3>Taberna do Outeiro</h3>
+            <p>
+              Site de demonstração para restaurante de cozinha tradicional portuguesa, focado em
+              apresentar a casa, a ementa em PDF, a localização e reservas diretas.
+            </p>
+            <ul class="feature-list">
+              <li>Secções de história, espaços da casa e garrafeira regional</li>
+              <li>Acesso rápido à ementa em PDF e indicações no Google Maps</li>
+              <li>Formulário de reserva por WhatsApp com data, hora e número de pessoas</li>
+              <li>Rodapé preparado com ligações legais em Portugal</li>
+            </ul>
+            <a
+              href="https://workers.dev"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-primary"
+            >
+              Abrir Taberna do Outeiro
+            </a>
+          </div>
+
+          <div class="showcase-meta">
+            <div class="meta-row">
+              <span class="meta-label">Setor</span>
+              <strong>Restauração tradicional</strong>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Conversão</span>
+              <strong>Reserva via WhatsApp</strong>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Privacidade</span>
+              <strong>Sem cookies de rastreamento</strong>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Alojamento</span>
+              <strong>Cloudflare Workers</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="processo">
+      <div class="container">
+        <div class="section-head">
+          <h2>Como trabalhamos</h2>
+          <p>Três passos simples entre a primeira conversa e o site publicado.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>1. Levantamento</h3>
+            <p>
+              Reunimos textos, fotografias, horários, serviços e a forma principal como prefere
+              receber clientes.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>2. Construção e demonstração</h3>
+            <p>
+              Entregamos um link de pré-visualização funcional para testar no telemóvel e ajustar
+              cada detalhe.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>3. Publicação</h3>
+            <p>
+              Colocamos o site online na Cloudflare com HTTPS ativo e pronto a ligar ao seu domínio
+              definitivo.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container contact-grid">
+        <div>
+          <h2>Peça uma proposta para o seu negócio</h2>
+          <p style="color: var(--text-secondary); margin: 12px 0 20px;">
+            Preencha os campos ao lado para abrir uma mensagem pronta no WhatsApp. Os dados não
+            ficam guardados em nenhum servidor.
+          </p>
+          <p style="font-weight: 600;">
+            ola@codai-agency.workers.dev<br />
+            +351 910 000 000
+          </p>
+        </div>
+
+        <form id="whatsappForm">
+          <label for="nome">
+            Nome
+            <input id="nome" type="text" placeholder="O seu nome" required />
+          </label>
+
+          <label for="negocio">
+            Tipo de negócio
+            <select id="negocio">
+              <option value="Restauração / Café">Restauração / Café</option>
+              <option value="Serviços locais">Serviços locais</option>
+              <option value="Clínica / Saúde / Bem-estar">Clínica / Saúde / Bem-estar</option>
+              <option value="Alojamento local">Alojamento local</option>
+              <option value="Outro negócio">Outro negócio</option>
+            </select>
+          </label>
+
+          <label for="detalhes">
+            O que precisa no site
+            <textarea
+              id="detalhes"
+              rows="4"
+              placeholder="Ex.: página com serviços, localização e botão de WhatsApp"
+              required
+            ></textarea>
+          </label>
+
+          <button type="submit" class="btn btn-primary">Enviar pedido por WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 CodAI Agency. Todos os direitos reservados.</span>
+      <span>
+        Este website não utiliza cookies de rastreamento nem armazena dados pessoais em servidores
+        próprios.
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById("themeToggle");
+
+    toggle.addEventListener("click", () => {
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      toggle.textContent = next === "dark" ? "Modo claro" : "Modo escuro";
+    });
+
+    document.getElementById("whatsappForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const nome = document.getElementById("nome").value.trim();
+      const negocio = document.getElementById("negocio").value;
+      const detalhes = document.getElementById("detalhes").value.trim();
+      const phone = "351910000000";
+      const texto = `Olá CodAI Agency! Sou ${nome} (${negocio}). ${detalhes}`;
+      window.open(`https://wa.me{phone}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
