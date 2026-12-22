@@ -1,138 +1,141 @@
 <!DOCTYPE html>
 <html lang="pt-PT" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta
-    http-equiv="Content-Security-Policy"
-    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none';"
-  />
+  <meta charset="utf-8" />
+  <!-- Nota de publicação: o frame-ancestors só tem efeito se a CSP também for enviada como cabeçalho HTTP pelo servidor. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none';" />
   <meta name="referrer" content="no-referrer" />
-  <title>CodAI Agency</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CodAI Agency: sites para negócios locais e empresas de serviços</title>
+  <meta name="description" content="Criamos e renovamos sites para negócios locais e empresas de serviços, para que os seus clientes saibam o que faz, onde está e como falar consigo." />
   <link rel="icon" type="image/jpg" href="favicon.jpg?v=1" />
+
+  <script>
+    (function () {
+      try {
+        if (window.top !== window.self) { window.top.location.replace(window.self.location.href); }
+      } catch (e) {
+        document.documentElement.style.display = "none";
+      }
+
+      var tema = null;
+      try { tema = localStorage.getItem("codai-tema"); } catch (e) {}
+      if (tema !== "light" && tema !== "dark") {
+        tema = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", tema);
+    })();
+  </script>
 
   <style>
     :root {
+      /* --- Brand Core --- */
       --color-primary: #0F172A;
       --color-accent: #3B82F6;
       --color-accent-hover: #2563EB;
       --color-accent-secondary: #06B6D4;
 
+      /* --- Light Mode --- */
       --bg-light-primary: #FFFFFF;
       --bg-light-secondary: #F8FAFC;
       --border-light: #E2E8F0;
       --text-light-primary: #0F172A;
       --text-light-secondary: #475569;
 
+      /* --- Dark Mode --- */
       --bg-dark-primary: #090D16;
       --bg-dark-secondary: #1E293B;
       --border-dark: #334155;
       --text-dark-primary: #F8FAFC;
       --text-dark-secondary: #94A3B8;
+    }
 
-      --bg-primary: var(--bg-light-primary);
-      --bg-secondary: var(--bg-light-secondary);
+    [data-theme="light"] {
+      --bg: var(--bg-light-primary);
+      --bg-alt: var(--bg-light-secondary);
       --border: var(--border-light);
-      --text-primary: var(--text-light-primary);
-      --text-secondary: var(--text-light-secondary);
-      --brand-ink: var(--color-primary);
-      --max-width: 1040px;
+      --title: var(--text-light-primary);
+      --text: var(--text-light-secondary);
+      --link: var(--color-accent-hover);
+      color-scheme: light;
     }
 
     [data-theme="dark"] {
-      --bg-primary: var(--bg-dark-primary);
-      --bg-secondary: var(--bg-dark-secondary);
+      --bg: var(--bg-dark-primary);
+      --bg-alt: var(--bg-dark-secondary);
       --border: var(--border-dark);
-      --text-primary: var(--text-dark-primary);
-      --text-secondary: var(--text-dark-secondary);
-      --brand-ink: var(--text-dark-primary);
+      --title: var(--text-dark-primary);
+      --text: var(--text-dark-secondary);
+      --link: var(--color-accent);
+      color-scheme: dark;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 1.0625rem;
       line-height: 1.65;
+      font-style: normal;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
+    h1, h2, h3 {
+      color: var(--title);
+      line-height: 1.15;
+      margin: 0 0 0.75rem;
+      font-style: normal;
+      text-wrap: balance;
     }
 
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible,
-    textarea:focus-visible {
-      outline: 2px solid var(--color-accent-secondary);
+    h1 { font-size: clamp(2.25rem, 6vw, 3.9rem); letter-spacing: -0.035em; font-weight: 800; }
+    h2 { font-size: clamp(1.75rem, 4vw, 2.6rem); letter-spacing: -0.025em; font-weight: 800; }
+    h3 { font-size: 1.25rem; font-weight: 700; }
+
+    p { margin: 0 0 1rem; }
+
+    a { color: var(--link); text-underline-offset: 3px; }
+
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--color-accent-secondary);
       outline-offset: 2px;
     }
 
-    .container {
-      width: 100%;
-      max-width: var(--max-width);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
 
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 30;
+      background: var(--color-primary);
+      color: var(--text-dark-primary);
+      padding: 0.75rem 1rem;
+    }
+    .skip:focus { left: 0; }
+
+    /* Cabeçalho */
     header {
       position: sticky;
       top: 0;
       z-index: 20;
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
-      background-color: var(--bg-primary);
     }
 
-    main,
-    section {
-      scroll-margin-top: 84px;
-    }
-
-    .btn.theme-btn {
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      flex-shrink: 0;
-    }
-
-    .btn.theme-btn svg {
-      width: 22px;
-      height: 22px;
-      min-width: 22px;
-      min-height: 22px;
-      display: block;
-    }
-
-    .nav {
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 1rem;
       min-height: 76px;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding: 12px 0;
     }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--brand-ink);
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      color: var(--brand-ink);
-    }
+    .brand { display: inline-block; flex-shrink: 0; }
 
     .brand-logo {
       height: 40px;
@@ -142,523 +145,534 @@
       display: block;
     }
 
-    [data-theme="dark"] .brand-logo {
-      filter: invert(1) hue-rotate(180deg);
-    }
+    [data-theme="dark"] .brand-logo { filter: invert(1) hue-rotate(180deg); }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-    }
+    nav { display: flex; gap: 1.75rem; }
 
-    .nav-links a:hover {
-      color: var(--text-primary);
-      text-decoration: underline;
-      text-underline-offset: 4px;
+    nav a {
+      color: var(--title);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.975rem;
+      padding: 0.5rem 0;
+      white-space: nowrap;
     }
+    nav a:hover { color: var(--link); text-decoration: underline; }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 0.75rem; }
 
+    /* Botões */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 18px;
-      border-radius: 6px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      min-height: 48px;
+      padding: 0.7rem 1.35rem;
       border: 1px solid transparent;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
       cursor: pointer;
     }
 
-    .btn-primary {
-      background-color: var(--color-accent);
-      color: #FFFFFF;
+    .btn-primary { background: var(--color-accent); color: #FFFFFF; font-size: 1.1875rem; }
+    .btn-primary:hover { background: var(--color-accent-hover); }
+
+    .btn-secondary { background: var(--bg); color: var(--title); border-color: var(--border); }
+    .btn-secondary:hover { border-color: var(--color-accent); }
+
+    .theme-btn {
+      width: 44px;
+      height: 44px;
+      min-height: 44px;
+      padding: 0;
+      flex-shrink: 0;
     }
 
-    .btn-primary:hover {
-      background-color: var(--color-accent-hover);
-    }
+    .theme-btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .theme-btn .icon-sun { display: none; }
+    [data-theme="dark"] .theme-btn .icon-sun { display: block; }
+    [data-theme="dark"] .theme-btn .icon-moon { display: none; }
 
-    .btn-secondary {
-      background-color: transparent;
-      color: var(--text-primary);
-      border-color: var(--border);
-    }
+    /* Secções */
+    section { padding: 5rem 0; }
+    section[id] { scroll-margin-top: 80px; }
+    .alt { background: var(--bg-alt); border-block: 1px solid var(--border); }
 
-    .btn-secondary:hover {
-      border-color: var(--color-accent);
-    }
+    .intro { max-width: 40rem; margin-bottom: 2.75rem; font-size: 1.125rem; }
 
-    .hero {
-      padding: 76px 0 68px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.2vw, 3.1rem);
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      max-width: 760px;
-      margin-bottom: 18px;
-      font-weight: 800;
-    }
-
-    .hero p {
-      font-size: 1.08rem;
-      color: var(--text-secondary);
-      max-width: 640px;
-      margin-bottom: 28px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    section {
-      padding: 64px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    section.band {
-      background-color: var(--bg-secondary);
-    }
-
-    h2 {
-      font-size: clamp(1.5rem, 2.8vw, 2rem);
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-      font-weight: 700;
-    }
-
-    .lead {
-      color: var(--text-secondary);
-      max-width: 640px;
-      margin-bottom: 32px;
-    }
-
-    .rows {
-      border-top: 1px solid var(--border);
-    }
-
-    .row {
+    .split {
       display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: 24px;
-      padding: 24px 0;
-      border-bottom: 1px solid var(--border);
-      align-items: baseline;
-    }
-
-    .row h3 {
-      font-size: 1.08rem;
-      font-weight: 700;
-    }
-
-    .row p {
-      color: var(--text-secondary);
-    }
-
-    .project-layout {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 40px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 4rem;
       align-items: start;
     }
 
-    .project-layout p {
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-    }
+    /* Abertura */
+    .hero { padding: 5.5rem 0; }
+    .hero .split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+    .hero p.lead { font-size: 1.25rem; max-width: 34rem; margin: 1.25rem 0 2rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-    .plain-list {
-      padding-left: 18px;
-      color: var(--text-secondary);
+    .checklist {
+      background: var(--color-primary);
+      color: var(--text-dark-secondary);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 2rem;
+    }
+    .checklist h2 { color: var(--text-dark-primary); font-size: 1.35rem; letter-spacing: -0.01em; }
+    .checklist ul { list-style: none; margin: 1.5rem 0 0; padding: 0; }
+    .checklist li { border-top: 1px solid var(--border-dark); padding: 1.1rem 0; }
+    .checklist li:last-child { padding-bottom: 0; }
+    .checklist strong { display: block; color: var(--text-dark-primary); }
+
+    /* Serviços */
+    .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+    .rows li {
       display: grid;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    dl.specs {
-      border-top: 1px solid var(--border);
-    }
-
-    dl.specs div {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 14px 0;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 2rem;
+      padding: 1.75rem 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.94rem;
     }
+    .rows h3, .rows p { margin: 0; }
 
-    dl.specs dt {
-      color: var(--text-secondary);
-    }
+    /* Demonstração */
+    .demo-panel { border-top: 4px solid var(--color-accent-secondary); padding-top: 1.75rem; }
+    .features { margin: 0; }
+    .features div { padding: 1rem 0; border-bottom: 1px solid var(--border); }
+    .features div:first-child { padding-top: 0; }
+    .features dt { color: var(--title); font-weight: 700; }
+    .features dd { margin: 0; }
 
-    dl.specs dd {
-      font-weight: 600;
-      text-align: right;
-    }
-
-    .contact-layout {
+    /* Processo */
+    .steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 40px;
-      align-items: start;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem 4rem;
     }
+    .steps li { border-top: 2px solid var(--title); padding-top: 1.25rem; }
+    .steps p { margin: 0; }
 
-    .contact-details {
-      margin-top: 20px;
-      display: grid;
-      gap: 6px;
-      font-weight: 600;
-    }
+    /* Perguntas */
+    .faq { max-width: 48rem; }
+    .faq h3 { margin-top: 2rem; }
 
-    form {
-      display: grid;
-      gap: 16px;
-    }
+    /* Contacto */
+    address { font-style: normal; }
+    .contacts { margin: 2rem 0 0; }
+    .contacts dt { color: var(--title); font-weight: 700; margin-top: 1.25rem; }
+    .contacts dd { margin: 0; overflow-wrap: anywhere; }
 
-    label {
-      display: grid;
-      gap: 6px;
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
+    form { display: grid; gap: 1.15rem; }
 
-    input,
-    select,
-    textarea {
+    label { display: block; color: var(--title); font-weight: 600; margin-bottom: 0.35rem; }
+
+    input, select, textarea {
       width: 100%;
-      padding: 11px 13px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
+      min-height: 48px;
+      padding: 0.7rem 0.85rem;
       font: inherit;
-      font-weight: 400;
+      color: var(--title);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+
+    [aria-invalid="true"] { border-color: var(--title); border-width: 2px; }
+
+    .error { color: var(--title); font-weight: 600; font-size: 0.95rem; margin: 0.35rem 0 0; }
+    .error:empty { display: none; }
+
+    .form-note { font-size: 0.95rem; margin: 0; }
+    #formStatus { color: var(--title); font-weight: 600; margin: 0; }
+
+    footer { border-top: 1px solid var(--border); padding: 2rem 0; font-size: 0.95rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+    .footer-inner p { margin: 0; }
+
+    @media (max-width: 1020px) {
+      .header-inner { flex-wrap: wrap; padding: 0.75rem 0 0; row-gap: 0.25rem; }
+      nav { order: 3; width: 100%; overflow-x: auto; gap: 1.5rem; padding-bottom: 0.25rem; }
+      section[id] { scroll-margin-top: 125px; }
     }
 
-    .form-status {
-      font-size: 0.9rem;
-      color: var(--color-accent-secondary);
-      min-height: 1.4em;
+    @media (max-width: 800px) {
+      section, .hero { padding: 3.5rem 0; }
+      .split, .hero .split, .steps { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+      .rows li { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
     }
 
-    footer {
-      padding: 32px 0;
-      color: var(--text-secondary);
-      font-size: 0.88rem;
+    @media (max-width: 560px) {
+      .header-actions .btn-primary { display: none; }
+      .actions .btn { width: 100%; }
+      .checklist { padding: 1.5rem; }
     }
 
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    @media (max-width: 820px) {
-      .nav-links {
-        display: none;
-      }
-
-      .row,
-      .project-layout,
-      .contact-layout {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="container nav">
-    <a href="#topo" class="brand" aria-label="CodAI Agency">
-     <img
-      src="logo.jpg?v=1"
-      alt="CodAI Agency"
-      width="180"
-      height="40"
-      class="brand-logo"
-     />
-    </a>
+<body id="topo">
+  <a class="skip" href="#conteudo">Saltar para o conteúdo</a>
 
-      <nav class="nav-links" aria-label="Navegação principal">
+  <header>
+    <div class="wrap header-inner">
+      <a href="#topo" class="brand" aria-label="CodAI Agency">
+        <img src="logo.png?v=1" alt="CodAI Agency" width="180" height="40" class="brand-logo" />
+      </a>
+
+      <nav aria-label="Secções do site">
         <a href="#servicos">Serviços</a>
         <a href="#demonstracao">Demonstração</a>
         <a href="#processo">Processo</a>
+        <a href="#perguntas">Perguntas</a>
         <a href="#contacto">Contacto</a>
       </nav>
 
-      <div class="nav-actions">
-        <button
-          id="themeToggle"
-          type="button"
-          class="btn btn-secondary theme-btn"
-          aria-pressed="false"
-          aria-label="Ativar modo escuro"
-          title="Ativar modo escuro"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z" />
+      <div class="header-actions">
+        <a class="btn btn-primary" href="#contacto">Pedir uma proposta</a>
+        <button type="button" id="themeToggle" class="btn btn-secondary theme-btn" aria-label="Ativar modo escuro">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
           </svg>
         </button>
-        <a href="#contacto" class="btn btn-primary">Pedir proposta</a>
       </div>
     </div>
   </header>
 
-  <main id="topo">
+  <main id="conteudo">
     <section class="hero">
-      <div class="container">
-        <h1>Sites feitos à medida para negócios locais em Portugal.</h1>
-        <p>
-          Criamos a página da sua empresa com tudo o que os seus clientes procuram — serviços,
-          localização, horários e contacto direto por WhatsApp — pronta a abrir depressa no
-          telemóvel.
-        </p>
-        <div class="hero-actions">
-          <a href="#contacto" class="btn btn-primary">Pedir orçamento gratuito</a>
-          <a
-            href="https://workers.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-secondary"
-          >
-            Ver projeto de exemplo
-          </a>
+      <div class="wrap split">
+        <div>
+          <h1>O seu próximo cliente está a procurar no telemóvel</h1>
+          <p class="lead">Criamos sites para negócios locais e empresas de serviços. Quem o procura percebe logo o que faz, onde está e como falar consigo.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contacto">Pedir uma proposta</a>
+            <a class="btn btn-secondary" href="https://taberna-do-outeiro.codai-agency.workers.dev/" target="_blank" rel="noopener noreferrer">Ver a demonstração</a>
+          </div>
+        </div>
+
+        <div class="checklist">
+          <h2>O que um cliente quer saber</h2>
+          <ul>
+            <li><strong>Faz aquilo de que preciso?</strong> Os seus serviços ficam explicados em palavras simples.</li>
+            <li><strong>Fica perto de mim?</strong> A morada, o mapa e a zona que serve estão à vista.</li>
+            <li><strong>Como marco ou pergunto?</strong> O telefone e o WhatsApp ficam à distância de um toque.</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section id="servicos" class="band">
-      <div class="container">
+    <section id="servicos" class="alt">
+      <div class="wrap">
         <h2>O que fazemos por si</h2>
-        <p class="lead">
-          Tratamos da estrutura, do texto e da publicação para que não tenha de perder tempo com
-          questões técnicas.
-        </p>
-
-        <div class="rows">
-          <div class="row">
-            <h3>Sites de apresentação do negócio</h3>
-            <p>
-              Mostramos quem é, o que faz, onde está e a que horas abre, com leitura clara no
-              telemóvel e no computador.
-            </p>
-          </div>
-
-          <div class="row">
+        <p class="intro">Tratamos do site para que possa continuar a tratar dos seus clientes. Escolhemos consigo apenas o que faz sentido para o seu negócio.</p>
+        <ul class="rows">
+          <li>
+            <h3>Um site de raiz</h3>
+            <p>Para quem ainda só tem uma página nas redes sociais ou nem isso. Organizamos a informação, escrevemos os textos consigo e preparamos tudo para se ler bem no telemóvel.</p>
+          </li>
+          <li>
+            <h3>Renovar o site antigo</h3>
+            <p>Se o seu site parece parado no tempo, custa a ler ou tem informação desatualizada, damos-lhe uma cara nova e um caminho claro até ao contacto.</p>
+          </li>
+          <li>
+            <h3>Ementa ou lista de serviços</h3>
+            <p>Os clientes consultam o que oferece antes de ligar. Pode ser uma página no próprio site ou um ficheiro PDF para abrir e guardar.</p>
+          </li>
+          <li>
             <h3>Reservas e pedidos por WhatsApp</h3>
-            <p>
-              O cliente escolhe o que precisa na página e envia-lhe a mensagem já preenchida no
-              WhatsApp, pronta a responder.
-            </p>
-          </div>
-
-          <div class="row">
-            <h3>Publicação e acompanhamento contínuo</h3>
-            <p>
-              Colocamos o site no ar com ligação segura e tratamos das alterações de horários,
-              preços, ementas ou fotografias quando precisar.
-            </p>
-          </div>
-        </div>
+            <p>O cliente preenche o essencial e a mensagem chega-lhe já organizada. Continua a responder no telemóvel, como está habituado.</p>
+          </li>
+          <li>
+            <h3>Mapa, horário e direções</h3>
+            <p>Quem quer visitá-lo encontra o caminho no mapa do Google e confirma quando está aberto, sem ter de telefonar só para isso.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section id="demonstracao">
-      <div class="container">
-        <h2>Projeto Taberna do Outeiro</h2>
-        <div class="project-layout">
+      <div class="wrap split">
+        <div class="demo-panel">
+          <h2>Veja um exemplo já pronto</h2>
+          <p>A Taberna do Outeiro é um restaurante de cozinha tradicional portuguesa que usamos como demonstração. Foi criada por nós para lhe mostrar como um site pode apresentar uma casa e facilitar a reserva de mesa.</p>
+          <p>Abra no telemóvel e experimente como se fosse um cliente à procura de sítio para jantar.</p>
+          <a class="btn btn-primary" href="https://taberna-do-outeiro.codai-agency.workers.dev/" target="_blank" rel="noopener noreferrer">Abrir a demonstração completa</a>
+        </div>
+
+        <dl class="features">
           <div>
-            <p>
-              Página de demonstração criada para um restaurante de cozinha tradicional portuguesa,
-              pensada para quem procura mesa a partir do telemóvel.
-            </p>
-            <ul class="plain-list">
-              <li>Apresentação da casa, da sala da lareira, da grelha a lenha e da garrafeira regional</li>
-              <li>Acesso imediato à ementa em PDF e à morada no Google Maps</li>
-              <li>Pedido de reserva com data, hora e número de pessoas enviado diretamente para o WhatsApp</li>
-              <li>Rodapé com Livro de Reclamações Eletrónico, Portal do Consumidor e política de privacidade</li>
-            </ul>
-            <a
-              href="https://workers.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-primary"
-            >
-              Abrir Taberna do Outeiro
-            </a>
+            <dt>A história da casa</dt>
+            <dd>Quem visita fica a conhecer o restaurante antes de entrar.</dd>
           </div>
-
-          <dl class="specs">
-            <div>
-              <dt>Setor de atividade</dt>
-              <dd>Restauração tradicional portuguesa</dd>
-            </div>
-            <div>
-              <dt>Forma de reserva</dt>
-              <dd>Pedido direto por WhatsApp</dd>
-            </div>
-            <div>
-              <dt>Informação em destaque</dt>
-              <dd>Ementa em PDF e mapa</dd>
-            </div>
-            <div>
-              <dt>Onde está alojado</dt>
-              <dd>Rede global Cloudflare Workers</dd>
-            </div>
-          </dl>
-        </div>
+          <div>
+            <dt>Sala com lareira acesa</dt>
+            <dd>O ambiente é apresentado como parte do convite.</dd>
+          </div>
+          <div>
+            <dt>Grelha e forno a lenha</dt>
+            <dd>A forma de cozinhar ganha o destaque que merece.</dd>
+          </div>
+          <div>
+            <dt>Garrafeira com vinhos regionais</dt>
+            <dd>Escolhas do Douro, do Alentejo e do Dão.</dd>
+          </div>
+          <div>
+            <dt>Ementa em formato PDF</dt>
+            <dd>Fácil de consultar, guardar e partilhar com a família.</dd>
+          </div>
+          <div>
+            <dt>Mapa e reserva por WhatsApp</dt>
+            <dd>O cliente descobre o caminho e pede a mesa no mesmo sítio.</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <section id="processo" class="band">
-      <div class="container">
-        <h2>Do primeiro contacto ao site no ar</h2>
-        <div class="rows">
-          <div class="row">
-            <h3>Recolha de materiais e horários</h3>
-            <p>
-              Envia-nos o que já tem: fotografias, morada, horários, lista de serviços ou ementa.
-            </p>
-          </div>
-
-          <div class="row">
-            <h3>Versão privada para rever</h3>
-            <p>
-              Enviamos-lhe uma ligação privada para abrir o site no seu telemóvel e pedir os ajustes
-              que quiser.
-            </p>
-          </div>
-
-          <div class="row">
-            <h3>Publicação aberta ao público</h3>
-            <p>
-              Com tudo aprovado, colocamos o site disponível ao público e pronto a partilhar nas
-              redes sociais e no Google.
-            </p>
-          </div>
-        </div>
+    <section id="processo" class="alt">
+      <div class="wrap">
+        <h2>Do primeiro contacto ao site publicado</h2>
+        <p class="intro">Sabe sempre em que ponto está o trabalho e o que precisamos de si.</p>
+        <ul class="steps">
+          <li>
+            <h3>Começamos por conversar consigo</h3>
+            <p>Conta-nos o que vende, quem são os seus clientes e o que hoje lhe faz perder tempo. Não precisa de levar nada preparado.</p>
+          </li>
+          <li>
+            <h3>Recebe a proposta por escrito</h3>
+            <p>Dizemos o que vamos fazer, quanto custa e que prazo prevemos. Só avançamos depois de concordar.</p>
+          </li>
+          <li>
+            <h3>Vê o site e pede alterações</h3>
+            <p>Mostramos o trabalho antes de ficar público. Confirma os textos, as fotografias e os contactos com calma.</p>
+          </li>
+          <li>
+            <h3>Publicamos e explicamos o resto</h3>
+            <p>Colocamos o site no ar e combinamos consigo como tratar das mudanças futuras, como um novo horário ou serviço.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <section id="contacto">
-      <div class="container contact-layout">
+    <section id="perguntas">
+      <div class="wrap faq">
+        <h2>Perguntas que nos costumam fazer</h2>
+
+        <h3>Quanto vai custar o meu site?</h3>
+        <p>Depende do número de páginas e do que o site precisa de fazer. Depois de percebermos o seu caso, enviamos o valor por escrito.</p>
+
+        <h3>Já tenho redes sociais, preciso de um site?</h3>
+        <p>As redes são boas para mostrar novidades. O site junta num só lugar os serviços, o horário, a morada e os contactos, sem obrigar o cliente a percorrer publicações antigas.</p>
+
+        <h3>Tenho de perceber de informática?</h3>
+        <p>Não tem. Explicamos as escolhas em linguagem do dia a dia e tratamos da parte técnica.</p>
+
+        <h3>E se não tiver boas fotografias?</h3>
+        <p>Vemos juntos o que já existe e dizemos o que vale a pena fotografar. Muitas vezes, um telemóvel recente e boa luz chegam para começar.</p>
+      </div>
+    </section>
+
+    <section id="contacto" class="alt">
+      <div class="wrap split">
         <div>
-          <h2>Peça um orçamento para o seu site</h2>
-          <p class="lead">
-            Conte-nos em poucas linhas o que faz o seu negócio. Ao carregar no botão, abre-se o
-            WhatsApp com a mensagem já escrita.
-          </p>
-          <div class="contact-details">
-            <span>ola@codai-agency.workers.dev</span>
-            <span>+351 910 000 000</span>
-          </div>
+          <h2>Fale-nos do seu negócio</h2>
+          <p>Escreva o que precisa e o formulário prepara a mensagem para o WhatsApp. Pode revê-la antes de a enviar.</p>
+
+          <address>
+            <dl class="contacts">
+              <dt>Telefone e WhatsApp direto</dt>
+              <dd><a href="tel:+351910000000">+351 910 000 000</a></dd>
+              <dt>Email</dt>
+              <dd><a href="mailto:ola@codai-agency.workers.dev">ola@codai-agency.workers.dev</a></dd>
+            </dl>
+          </address>
         </div>
 
-        <form id="whatsappForm" novalidate>
-          <label for="nome">
-            O seu nome
-            <input id="nome" name="nome" type="text" maxlength="80" autocomplete="name" required />
-          </label>
+        <div>
+          <noscript>
+            <p>Para usar o formulário, ative o JavaScript ou <a href="https://wa.me/351910000000" target="_blank" rel="noopener noreferrer">escreva-nos pelo WhatsApp</a>.</p>
+          </noscript>
 
-          <label for="negocio">
-            Setor de atividade
-            <select id="negocio" name="negocio">
-              <option value="Restauração ou café">Restauração ou café</option>
-              <option value="Serviços locais">Serviços locais</option>
-              <option value="Saúde ou bem-estar">Saúde ou bem-estar</option>
-              <option value="Alojamento local">Alojamento local</option>
-              <option value="Outro setor">Outro setor</option>
-            </select>
-          </label>
+          <form id="contactForm" novalidate autocomplete="on">
+            <div>
+              <label for="nome">O seu nome</label>
+              <input type="text" id="nome" name="nome" maxlength="60" autocomplete="name" required aria-describedby="erro-nome" />
+              <p class="error" id="erro-nome"></p>
+            </div>
 
-          <label for="detalhes">
-            O que pretende mostrar no site
-            <textarea id="detalhes" name="detalhes" rows="4" maxlength="500" required></textarea>
-          </label>
+            <div>
+              <label for="negocio">Nome do negócio</label>
+              <input type="text" id="negocio" name="negocio" maxlength="80" autocomplete="organization" required aria-describedby="erro-negocio" />
+              <p class="error" id="erro-negocio"></p>
+            </div>
 
-          <button type="submit" class="btn btn-primary">Enviar mensagem por WhatsApp</button>
-          <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
-        </form>
+            <div>
+              <label for="tipo">Área de atividade</label>
+              <select id="tipo" name="tipo" required aria-describedby="erro-tipo">
+                <option value="">Escolha uma opção</option>
+                <option value="Restaurante ou café">Restaurante ou café</option>
+                <option value="Loja ou comércio local">Loja ou comércio local</option>
+                <option value="Oficina">Oficina</option>
+                <option value="Clínica ou consultório">Clínica ou consultório</option>
+                <option value="Cabeleireiro ou estética">Cabeleireiro ou estética</option>
+                <option value="Obras e reparações em casa">Obras e reparações em casa</option>
+                <option value="Outra área de atividade">Outra área de atividade</option>
+              </select>
+              <p class="error" id="erro-tipo"></p>
+            </div>
+
+            <div>
+              <label for="telefone">Telefone</label>
+              <input type="tel" id="telefone" name="telefone" maxlength="20" autocomplete="tel" inputmode="tel" required aria-describedby="erro-telefone" />
+              <p class="error" id="erro-telefone"></p>
+            </div>
+
+            <div>
+              <label for="mensagem">O que precisa</label>
+              <textarea id="mensagem" name="mensagem" maxlength="600" required aria-describedby="erro-mensagem"></textarea>
+              <p class="error" id="erro-mensagem"></p>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Preparar mensagem no WhatsApp</button>
+
+            <p class="form-note">Este site não guarda o que escreve. A mensagem só nos chega quando carregar em enviar no WhatsApp.</p>
+            <p id="formStatus" role="status"></p>
+            <p id="fallback" hidden><a id="fallbackLink" href="https://wa.me/351910000000" target="_blank" rel="noopener noreferrer">Se o WhatsApp não abrir, carregue aqui</a></p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <span>© 2026 CodAI Agency. Todos os direitos reservados.</span>
-      <span>Desenvolvimento web em Portugal.</span>
+    <div class="wrap footer-inner">
+      <p>© 2026 CodAI Agency. Sites para quem trabalha perto dos clientes.</p>
+      <p><a href="#topo">Voltar ao topo</a></p>
     </div>
   </footer>
 
   <script>
-    (() => {
+    (function () {
       "use strict";
 
-      if (window.top !== window.self) {
-        window.top.location.replace(window.self.location.href);
+      var raiz = document.documentElement;
+      var botaoTema = document.getElementById("themeToggle");
+
+      function atualizarBotao() {
+        var escuro = raiz.getAttribute("data-theme") === "dark";
+        botaoTema.setAttribute("aria-label", escuro ? "Ativar modo claro" : "Ativar modo escuro");
       }
 
-      const root = document.documentElement;
-      const toggle = document.getElementById("themeToggle");
-      const form = document.getElementById("whatsappForm");
-      const status = document.getElementById("formStatus");
-      const allowedSectors = new Set([
-        "Restauração ou café",
-        "Serviços locais",
-        "Saúde ou bem-estar",
-        "Alojamento local",
-        "Outro setor"
-      ]);
-      const whatsappNumber = "351910000000";
-
-      const moonIcon =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>';
-      const sunIcon =
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-
-      toggle.addEventListener("click", () => {
-        const isDark = root.getAttribute("data-theme") === "dark";
-        const next = isDark ? "light" : "dark";
-        const label = next === "dark" ? "Ativar modo claro" : "Ativar modo escuro";
-        root.setAttribute("data-theme", next);
-        toggle.setAttribute("aria-pressed", String(!isDark));
-        toggle.setAttribute("aria-label", label);
-        toggle.setAttribute("title", label);
-        toggle.innerHTML = next === "dark" ? sunIcon : moonIcon;
+      botaoTema.addEventListener("click", function () {
+        var novo = raiz.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        raiz.setAttribute("data-theme", novo);
+        try { localStorage.setItem("codai-tema", novo); } catch (e) {}
+        atualizarBotao();
       });
 
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const nome = document.getElementById("nome").value.trim().slice(0, 80);
-        const rawSector = document.getElementById("negocio").value;
-        const negocio = allowedSectors.has(rawSector) ? rawSector : "Outro setor";
-        const detalhes = document.getElementById("detalhes").value.trim().slice(0, 500);
+      atualizarBotao();
 
-        if (!nome || !detalhes) {
-          status.textContent = "Preencha o nome e a descrição do pedido antes de continuar.";
+      var formulario = document.getElementById("contactForm");
+      var estado = document.getElementById("formStatus");
+      var alternativa = document.getElementById("fallback");
+      var ligacaoAlternativa = document.getElementById("fallbackLink");
+
+      var regras = {
+        nome: { min: 2, max: 60, erro: "Indique o seu nome." },
+        negocio: { min: 2, max: 80, erro: "Indique o nome do negócio." },
+        tipo: { min: 1, max: 40, erro: "Escolha a área de atividade." },
+        telefone: { min: 9, max: 20, erro: "Indique um número de telefone válido." },
+        mensagem: { min: 10, max: 600, erro: "Escreva pelo menos 10 caracteres." }
+      };
+
+      function limpar(valor, max, permiteLinhas) {
+        var texto = String(valor).replace(/[\u0000-\u0009\u000B-\u001F\u007F\u200B-\u200F\u202A-\u202E]/g, " ");
+        if (!permiteLinhas) { texto = texto.replace(/\n/g, " "); }
+        return texto.trim().slice(0, max);
+      }
+
+      function telefoneValido(valor) {
+        var digitos = valor.replace(/\D/g, "");
+        return /^\+?[0-9 ()-]+$/.test(valor) && digitos.length >= 9 && digitos.length <= 15;
+      }
+
+      function marcar(campo, mensagem) {
+        campo.setAttribute("aria-invalid", mensagem ? "true" : "false");
+        document.getElementById("erro-" + campo.id).textContent = mensagem;
+      }
+
+      formulario.addEventListener("input", function (evento) {
+        if (regras[evento.target.id]) {
+          marcar(evento.target, "");
+          estado.textContent = "";
+          alternativa.hidden = true;
+        }
+      });
+
+      formulario.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+
+        var dados = {};
+        var primeiroErro = null;
+
+        Object.keys(regras).forEach(function (id) {
+          var campo = document.getElementById(id);
+          var regra = regras[id];
+          var valor = limpar(campo.value, regra.max, id === "mensagem");
+          var valido = valor.length >= regra.min;
+
+          if (id === "telefone") { valido = valido && telefoneValido(valor); }
+
+          marcar(campo, valido ? "" : regra.erro);
+          if (!valido && !primeiroErro) { primeiroErro = campo; }
+          dados[id] = valor;
+        });
+
+        if (primeiroErro) {
+          estado.textContent = "Reveja os campos assinalados.";
+          alternativa.hidden = true;
+          primeiroErro.focus();
           return;
         }
 
-        status.textContent = "";
-        const texto = `Olá CodAI Agency! Sou ${nome} (${negocio}). ${detalhes}`;
-        const url = `https://wa.me{whatsappNumber}?text=${encodeURIComponent(texto)}`;
-        window.open(url, "_blank", "noopener,noreferrer");
+        var texto = [
+          "Olá, gostava de pedir uma proposta para um site.",
+          "",
+          "Nome: " + dados.nome,
+          "Negócio: " + dados.negocio,
+          "Área de atividade: " + dados.tipo,
+          "Telefone: " + dados.telefone,
+          "",
+          dados.mensagem
+        ].join("\n");
+
+        var endereco;
+        try {
+          endereco = "https://wa.me/351910000000?text=" + encodeURIComponent(texto);
+        } catch (e) {
+          estado.textContent = "Retire os símbolos invulgares e tente novamente.";
+          return;
+        }
+
+        ligacaoAlternativa.href = endereco;
+        alternativa.hidden = false;
+        estado.textContent = "A mensagem está pronta no WhatsApp.";
+        window.open(endereco, "_blank", "noopener,noreferrer");
       });
     })();
   </script>
