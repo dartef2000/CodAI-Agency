@@ -390,7 +390,7 @@
       </nav>
 
       <div class="nav-actions">
-        <a href="#contacto" class="btn btn-primary">Pedir orçamento</a>
+        <a href="#contacto" class="btn btn-primary btn-cta">Pedir orçamento</a>
       </div>
     </div>
   </header>
@@ -414,13 +414,19 @@
           Cada projeto inclui um site compatível com qualquer dispositivo.
         </p>
 
-        <div class="rows">
-          <div class="row">
+        <div class="project-layout">
+          <div>
             <h3>Criação de um site</h3>
             <p>
-            Página completa para empresas que precisam de apresentar os seus serviços.
+              Página completa para empresas que precisam de apresentar os seus serviços.
             </p>
           </div>
+          <img
+            src="servicos.jpg?v=1"
+            alt="Exemplo de página criada pela CodAI Agency"
+            class="section-preview"
+          />
+        </div>
 
           <div class="row">
             <h3>Renovação de páginas antigas</h3>
@@ -455,14 +461,21 @@
               Exemplo de site criado para um restaurante de cozinha tradicional portuguesa.
             </p>
             <a
-              href="https://taberna-do-outeiro.codai-agency.workers.dev/"
+              href="https://taberna-do-outeiro.codai-agency.workers.dev"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-primary"
+              class="btn btn-primary btn-demo"
             >
               Visitar demonstração
             </a>
           </div>
+
+          <img
+            src="taberna-demo.jpg?v=1"
+            alt="Captura do site Taberna do Outeiro"
+            class="section-preview"
+          />
+        </div>
 
           <dl class="specs">
             <div>
@@ -498,17 +511,16 @@
           </div>
 
           <div class="row">
-            <h3>Envio da proposta</h3>
+            <h3>Criação do site</h3>
             <p>
-              Definimos secções incluídas, valor fechado e prazo previsto de entrega antes de
-              iniciar a construção da página.
+              Construção da página com base nas preferências do cliente.
             </p>
           </div>
 
           <div class="row">
             <h3>Ronda de alterações incluída</h3>
             <p>
-              Disponibilizamos uma versão de teste para que possa sugerir possíveis alterações ou melhorias no funcionamento do site.
+              Disponibilizamos uma versão de testes para que possa sugerir possíveis alterações ou melhorias no funcionamento do site.
             </p>
           </div>
 
@@ -527,7 +539,7 @@
         <div>
           <h2>Pedido de orçamento</h2>
           <p class="lead">
-          Preencha os campos ao lado para saber mais informações.
+          Preencha os campos ao lado para receber uma proposta de orçamento.
           </p>
           
           <div class="contact-details">
@@ -553,7 +565,7 @@
             <input id="localidade" name="localidade" type="text" maxlength="80" required />
           </label>
 
-          <button type="submit" class="btn btn-primary">Preparar mensagem no WhatsApp</button>
+          <button type="submit" class="btn btn-whatsapp">Enviar mensagem por WhatsApp</button>
           <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -563,7 +575,6 @@
   <footer>
     <div class="container footer-inner">
       <span>© 2026 CodAI Agency. Todos os direitos reservados.</span>
-      <span>Desenvolvimento web para empresas em Portugal.</span>
     </div>
   </footer>
 
@@ -596,6 +607,49 @@
         window.open(url, "_blank", "noopener,noreferrer");
       });
     })();
+      
+  .btn-cta {
+      padding: 15px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.28);
+    }
+
+    .btn-demo {
+      padding: 15px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .btn-whatsapp {
+      background-color: #16A34A;
+      color: #FFFFFF;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #15803D;
+    }
+
+    .section-preview {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-details h3 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .footer-inner {
+      justify-content: center;
+      text-align: center;
+    }
 </script>
 </body>
 </html>
