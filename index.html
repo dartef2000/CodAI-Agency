@@ -403,12 +403,6 @@
         </p>
         <div class="hero-actions">
           <a href="#contacto" class="btn btn-primary">Pedir orçamento</a>
-          <a
-            href="https://workers.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-secondary"
-          >
         </div>
       </div>
     </section>
@@ -461,7 +455,7 @@
               Exemplo de site criado para um restaurante de cozinha tradicional portuguesa.
             </p>
             <a
-              href="https://workers.dev"
+              href="https://taberna-do-outeiro.codai-agency.workers.dev/"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-primary"
@@ -573,8 +567,8 @@
     </div>
   </footer>
 
-  <script>
-        (() => {
+<script>
+    (() => {
       "use strict";
 
       if (window.top !== window.self) {
@@ -597,46 +591,11 @@
         }
 
         status.textContent = "";
-        const texto = `Olá CodAI Agency. Sou ${nome}, do estabelecimento ${estabelecimento} (${localidade}), e gostaria de pedir um orçamento.`;
-        const url = `https://wa.me{whatsappNumber}?text=${encodeURIComponent(texto)}`;
+        const texto = `Olá. O meu nome é ${nome}, do estabelecimento ${estabelecimento} (${localidade}), e gostaria de pedir um orçamento.`;
+        const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(texto);
         window.open(url, "_blank", "noopener,noreferrer");
       });
     })();
-
-      const moonIcon =
-        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>';
-      const sunIcon =
-        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
-
-      toggle.addEventListener("click", () => {
-        const isDark = root.getAttribute("data-theme") === "dark";
-        const next = isDark ? "light" : "dark";
-        const label = next === "dark" ? "Ativar modo claro" : "Ativar modo escuro";
-        root.setAttribute("data-theme", next);
-        toggle.setAttribute("aria-pressed", String(!isDark));
-        toggle.setAttribute("aria-label", label);
-        toggle.setAttribute("title", label);
-        toggle.innerHTML = next === "dark" ? sunIcon : moonIcon;
-      });
-
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const nome = document.getElementById("nome").value.trim().slice(0, 80);
-        const rawSector = document.getElementById("negocio").value;
-        const negocio = allowedSectors.has(rawSector) ? rawSector : "Outro setor de atividade";
-        const detalhes = document.getElementById("detalhes").value.trim().slice(0, 500);
-
-        if (!nome || !detalhes) {
-          status.textContent = "Preencha o seu nome e a descrição do que precisa.";
-          return;
-        }
-
-        status.textContent = "";
-        const texto = `Olá CodAI Agency. Sou ${nome} (${negocio}). ${detalhes}`;
-        const url = `https://wa.me{whatsappNumber}?text=${encodeURIComponent(texto)}`;
-        window.open(url, "_blank", "noopener,noreferrer");
-      });
-    })();
-  </script>
+</script>
 </body>
 </html>
