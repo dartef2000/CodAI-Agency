@@ -257,9 +257,20 @@
 
     .project-layout {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
       gap: 40px;
-      align-items: start;
+      align-items: center;
+    }
+
+    .project-layout > * {
+      min-width: 0;
+    }
+
+    .btn-demo {
+      padding: 15px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      white-space: nowrap;
     }
 
     .project-layout p {
@@ -367,6 +378,48 @@
         gap: 12px;
       }
     }
+    
+    .btn-cta {
+      padding: 15px 28px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.28);
+    }
+
+    .btn-whatsapp {
+      background-color: #16A34A;
+      color: #FFFFFF;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #15803D;
+    }
+
+    .section-preview {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      justify-self: end;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .contact-details h3 {
+      font-size: 1.35rem;
+      margin-bottom: 4px;
+    }
+
+    .footer-inner {
+      justify-content: center;
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -402,7 +455,7 @@
           A CodAI Agency trata de tudo, desde a recolha de informações até à publicação do site.
         </p>
         <div class="hero-actions">
-          <a href="#contacto" class="btn btn-primary">Pedir orçamento</a>
+          <a href="#contacto" class="btn btn-primary btn-cta">Pedir orçamento</a>
         </div>
       </div>
     </section>
@@ -426,28 +479,6 @@
             alt="Exemplo de página criada pela CodAI Agency"
             class="section-preview"
           />
-        </div>
-
-          <div class="row">
-            <h3>Renovação de páginas antigas</h3>
-            <p>
-              Transformação de sites lentos e difíceis de compreender em páginas organizadas e fáceis de consultar.
-            </p>
-          </div>
-
-          <div class="row">
-            <h3>Atualização de conteúdos</h3>
-            <p>
-              Alteramos horários, moradas, fotografias ou listas de serviços sempre que o seu negócio mudar.
-            </p>
-          </div>
-
-          <div class="row">
-            <h3>Presença no Google</h3>
-            <p>
-              Ligamos o site à morada e aos contactos da empresa para facilitar a chegada até aos seus serviços.
-            </p>
-          </div>
         </div>
       </div>
     </section>
@@ -476,28 +507,9 @@
             class="section-preview"
           />
         </div>
-
-          <dl class="specs">
-            <div>
-              <dt>Setor de atividade</dt>
-              <dd>Restauração tradicional portuguesa</dd>
-            </div>
-            <div>
-              <dt>Marcação de mesa</dt>
-              <dd>Pedido direto via WhatsApp</dd>
-            </div>
-            <div>
-              <dt>Consulta da carta</dt>
-              <dd>Ementa em formato PDF</dd>
-            </div>
-            <div>
-              <dt>Alojamento da página</dt>
-              <dd>Rede global Cloudflare Workers</dd>
-            </div>
-          </dl>
-        </div>
-      </div>
+       </div>
     </section>
+
 
     <section id="processo" class="section-block band">
       <div class="container">
@@ -607,49 +619,6 @@
         window.open(url, "_blank", "noopener,noreferrer");
       });
     })();
-      
-  .btn-cta {
-      padding: 15px 28px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.28);
-    }
-
-    .btn-demo {
-      padding: 15px 28px;
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .btn-whatsapp {
-      background-color: #16A34A;
-      color: #FFFFFF;
-      padding: 14px 24px;
-      font-size: 1rem;
-      font-weight: 700;
-    }
-
-    .btn-whatsapp:hover {
-      background-color: #15803D;
-    }
-
-    .section-preview {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-    }
-
-    .contact-details h3 {
-      font-size: 1.35rem;
-      margin-bottom: 4px;
-    }
-
-    .footer-inner {
-      justify-content: center;
-      text-align: center;
-    }
 </script>
 </body>
 </html>
