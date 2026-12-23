@@ -595,13 +595,25 @@
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
     }
 
-    .contact-note {
+    .contact-card {
       margin-top: 24px;
-      padding-left: 14px;
-      border-left: 3px solid var(--color-accent);
+      padding: 18px 20px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-width: 400px;
+    }
+
+    .contact-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .contact-card p {
       color: var(--text-secondary);
-      font-size: 0.96rem;
-      max-width: 380px;
+      font-size: 0.95rem;
+      margin: 0;
     }
 
   </style>
@@ -684,18 +696,9 @@
         </div>
       </div>
     </section>
-
-          <div class="services-detail">
-            <h3>Criação de um site:</h3>
-            <ul class="services-list">
-              <li>adaptado a qualquer dispositivo</li>
-              <li>com toda a informação do seu negócio</li>
-              <li>pronto a aumentar as suas vendas</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
+   </div>
+  </div>
+ </section>
 
     <section id="portefolio" class="section-block">
       <div class="container">
@@ -776,9 +779,10 @@
             Preencha os campos ao lado para receber uma proposta de orçamento.
           </p>
 
-          <p class="contact-note">
-            Proposta sem compromisso, ajustada ao tipo de negócio e às necessidades da sua empresa.
-          </p>
+          <div class="contact-card">
+            <h3>O que vai receber</h3>
+            <p>Proposta sem compromisso, ajustada às necessidades da sua empresa.</p>
+          </div>
 
           <div class="contact-details">
             <h3>Contactos</h3>
@@ -842,7 +846,7 @@
         }
 
         status.textContent = "";
-        const texto = `Olá. O meu nome é ${nome}, proprietário do estabelecimento ${estabelecimento} (${localidade}), e gostaria de pedir um orçamento para a criação de um site para o meu estabelecimento. Fico a aguardar resposta.`;
+        const texto = `Olá. O meu nome é ${nome}, proprietário do estabelecimento ${estabelecimento} (${localidade}), e gostaria de pedir um orçamento para a criação de um site para o meu negócio. Fico a aguardar resposta.`;
         const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(texto);
         window.open(url, "_blank", "noopener,noreferrer");
       });
