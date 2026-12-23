@@ -402,8 +402,8 @@
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       gap: 32px;
-      align-items: end;
-      margin-bottom: 32px;
+      align-items: center;
+      margin-bottom: 0;
       text-align: left;
     }
 
@@ -422,18 +422,11 @@
       margin-bottom: 6px;
     }
 
-    .services-detail p {
+    .services-list {
+      margin: 8px 0 0 18px;
       color: var(--text-secondary);
-      margin: 0;
-    }
-
-    .services-showcase {
-      width: 100%;
-      height: auto;
-      object-fit: contain;
-      display: block;
-      border-radius: 6px;
-      border: 1px solid var(--border);
+      display: grid;
+      gap: 6px;
     }
 
     #portefolio {
@@ -465,6 +458,10 @@
         grid-template-columns: 1fr;
         gap: 20px;
       }
+    }
+
+    #contacto {
+      scroll-margin-top: 64px;
     }
 
     .section-preview {
