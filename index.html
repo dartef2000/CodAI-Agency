@@ -611,7 +611,12 @@
 
     #portefolio {
       scroll-margin-top: 64px;
-      padding: 120px 0 180px;
+      padding: 64px 0 160px;
+    }
+
+    #portefolio .section-title {
+      text-align: center;
+      margin-bottom: 44px;
     }
 
     #portefolio .project-layout {
@@ -623,7 +628,10 @@
       text-align: left;
     }
 
-    .project-copy h2 {
+    .project-copy h3 {
+      font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+      letter-spacing: -0.02em;
+      font-weight: 700;
       margin-bottom: 12px;
     }
 
@@ -720,35 +728,38 @@
 </section>
 
     <section id="portefolio" class="section-block">
-      <div class="container project-layout">
-        <div class="project-copy">
-          <h2>Taberna do Outeiro</h2>
-          <p>
-            Site de demonstração feito para um restaurante de cozinha tradicional portuguesa.
-          </p>
+      <div class="container">
+        <h2 class="section-title">Portefólio</h2>
+        <div class="project-layout">
+          <div class="project-copy">
+            <h3>Taberna do Outeiro</h3>
+            <p>
+              Site de demonstração feito para um restaurante de cozinha tradicional portuguesa.
+            </p>
+            <a
+              href="https://taberna-do-outeiro.codai-agency.workers.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-demo"
+            >
+              Visitar demonstração
+            </a>
+          </div>
+
           <a
             href="https://taberna-do-outeiro.codai-agency.workers.dev/"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-primary btn-demo"
+            class="preview-link"
+            aria-label="Abrir demonstração do site Taberna do Outeiro"
           >
-            Visitar demonstração
+            <img
+              src="taberna-demo.png?v=2"
+              alt="Captura do site Taberna do Outeiro"
+              class="section-preview"
+            />
           </a>
         </div>
-
-        <a
-          href="https://taberna-do-outeiro.codai-agency.workers.dev/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="preview-link"
-          aria-label="Abrir demonstração do site Taberna do Outeiro"
-        >
-          <img
-            src="taberna-demo.png?v=2"
-            alt="Captura do site Taberna do Outeiro"
-            class="section-preview"
-          />
-        </a>
       </div>
     </section>
 
