@@ -362,7 +362,7 @@
       gap: 12px;
     }
 
-    @media (max-width: 820px) {
+        @media (max-width: 820px) {
       .nav-links {
         display: none;
       }
@@ -374,7 +374,7 @@
         gap: 12px;
       }
     }
-    
+
     .btn-cta {
       padding: 15px 28px;
       font-size: 1.05rem;
@@ -477,29 +477,6 @@
       color: #B91C1C;
     }
 
-    #portefolio {
-      scroll-margin-top: 28px;
-    }
-
-    #portefolio .container {
-      text-align: center;
-    }
-
-    #portefolio .project-layout {
-      grid-template-columns: 1fr;
-      justify-items: center;
-      gap: 24px;
-      max-width: 760px;
-      margin: 0 auto;
-    }
-
-    #portefolio .project-layout > div {
-      max-width: 620px;
-    }
-
-    #portefolio .project-layout p {
-      margin-bottom: 0;
-    }
 
     @media (max-width: 820px) {
       .services-head {
@@ -632,6 +609,35 @@
   display: none;
 }
 
+    #portefolio {
+      scroll-margin-top: 64px;
+    }
+
+    #portefolio .project-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+      gap: 44px;
+      align-items: center;
+      max-width: none;
+      text-align: left;
+    }
+
+    .project-copy h2 {
+      margin-bottom: 12px;
+    }
+
+    .project-copy p {
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 820px) {
+      #portefolio .project-layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -713,29 +719,12 @@
 </section>
 
     <section id="portefolio" class="section-block">
-      <div class="container">
-        <h2>Taberna do Outeiro</h2>
-        <div class="project-layout">
-          <div>
-            <p>
-              Exemplo de site criado para um restaurante de cozinha tradicional portuguesa.
-            </p>
-          </div>
-
-          <a
-            href="https://taberna-do-outeiro.codai-agency.workers.dev/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="preview-link"
-            aria-label="Abrir demonstração do site Taberna do Outeiro"
-          >
-            <img
-              src="taberna-demo.png?v=1"
-              alt="Captura do site Taberna do Outeiro"
-              class="section-preview"
-            />
-          </a>
-
+      <div class="container project-layout">
+        <div class="project-copy">
+          <h2>Taberna do Outeiro</h2>
+          <p>
+            Exemplo de site criado para um restaurante de cozinha tradicional portuguesa, com ementa em PDF, localização no mapa e reservas diretas por WhatsApp.
+          </p>
           <a
             href="https://taberna-do-outeiro.codai-agency.workers.dev/"
             target="_blank"
@@ -745,6 +734,20 @@
             Visitar demonstração
           </a>
         </div>
+
+        <a
+          href="https://taberna-do-outeiro.codai-agency.workers.dev/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="preview-link"
+          aria-label="Abrir demonstração do site Taberna do Outeiro"
+        >
+          <img
+            src="taberna-demo.png?v=2"
+            alt="Captura do site Taberna do Outeiro"
+            class="section-preview"
+          />
+        </a>
       </div>
     </section>
 
@@ -862,7 +865,7 @@
       const status = document.getElementById("formStatus");
       const whatsappNumber = "351910000000";
       const floatBtn = document.getElementById("whatsappFloat");
-      const textoRapido = "Olá. Gostaria de pedir mais informações e um orçamento para a criação de um site para a minha empresa. Fico a aguardar resposta.";
+      const textoRapido = "Olá. Gostaria de pedir um orçamento para a criação de um site para a minha empresa. Fico a aguardar resposta.";
       if (floatBtn) {
         floatBtn.href = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(textoRapido);
       }
